@@ -82,16 +82,6 @@ export default function Home() {
                 App Store
               </a>
             </li>
-            <li>
-              <a
-                href='https://cursor.com/@benbrackenbury1'
-                target='_blank'
-                rel='noopener noreferrer'
-                className='underline decoration-foreground/20 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent'
-              >
-                Cursor
-              </a>
-            </li>
           </ul>
         </div>
       </section>
