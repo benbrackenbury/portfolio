@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@plugin "@tailwindcss/typography";
 
 @theme {
   --color-background: #f4f1ea;
@@ -18,10 +17,5 @@
 @layer base {
   ::selection {
     @apply bg-accent text-background;
-  }
-
-  .blog-post hr,
-  .blog-post hr + h2 {
-    display: none;
   }
 }

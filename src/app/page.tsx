@@ -1,11 +1,6 @@
-import { getPostsMetaData } from '@/utils'
 import Image from 'next/image'
-import Link from 'next/link'
 
-export default async function Home() {
-  const posts = await getPostsMetaData()
-  posts.sort((a, b) => b.date.localeCompare(a.date))
-
+export default function Home() {
   return (
     <div>
       <section className='grid gap-10 pt-16 pb-20 sm:pt-24 md:grid-cols-[1fr_auto] md:items-end'>
@@ -76,32 +71,6 @@ export default async function Home() {
             </li>
           </ul>
         </div>
-      </section>
-
-      <section className='border-t border-foreground/15 pt-10'>
-        <h2 className='mb-6 font-mono text-xs tracking-widest uppercase opacity-50'>
-          Writing
-        </h2>
-        <ul>
-          {posts.map((post) => (
-            <li key={post.slug} className='border-b border-foreground/15'>
-              <Link
-                href={`/blog/${post.slug}`}
-                className='group flex items-baseline gap-6 py-6'
-              >
-                <span className='w-28 shrink-0 font-mono text-sm opacity-50'>
-                  {post.date}
-                </span>
-                <span className='flex-1 text-2xl font-semibold tracking-tight transition-colors duration-300 group-hover:text-accent sm:text-4xl'>
-                  {post.title}
-                </span>
-                <span className='text-2xl text-accent opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100'>
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
     </div>
   )
