@@ -1,39 +1,57 @@
-import GitHubBanner from '@/components/github-banner'
+import { PROFILE } from '@/data/portfolio'
+import Footer from '@/parts/footer'
 import Header from '@/parts/header'
 import '@/style/index.css'
-import type { Metadata } from 'next'
-import { Geist, JetBrains_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import { PropsWithChildren } from 'react'
 
-const geistSans = Geist({
-  variable: '--font-sans',
+const inter = Inter({
+  variable: '--font-inter',
   subsets: ['latin'],
+  display: 'swap',
 })
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-mono',
+  variable: '--font-jetbrains-mono',
   subsets: ['latin'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'Ben Brackenbury',
-  description: 'Web and iOS Developer in the United Kingdom',
+  title: PROFILE.name,
+  description: 'Web and iOS developer in the United Kingdom.',
   appleWebApp: {
-    title: 'Ben Brackenbury',
-  }
+    title: PROFILE.name,
+  },
+  openGraph: {
+    title: PROFILE.name,
+    description: 'Web and iOS developer in the United Kingdom.',
+    type: 'website',
+  },
+}
+
+export const viewport: Viewport = {
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafaf9' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0b0d' },
+  ],
+  viewportFit: 'cover',
 }
 
 export default function RootLayout(props: PropsWithChildren) {
   return (
-    <html lang='en' className='bg-background text-foreground'>
-      <body
-        className={`${geistSans.variable} ${jetbrainsMono.variable} font-sans antialiased`}
-      >
+    <html lang='en' className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        <link rel='preconnect' href='https://avatars.githubusercontent.com' />
+        <link rel='preconnect' href='https://is1-ssl.mzstatic.com' />
+        <link rel='preconnect' href='https://starlinkstats.com' />
+      </head>
+      <body className='bg-canvas text-ink font-sans antialiased'>
         <Header />
-        <main className='mx-auto max-w-6xl px-6 pb-12 opacity-100 transition-opacity duration-1000 starting:opacity-0'>
-          {props.children}
-          <GitHubBanner />
-        </main>
+        <main className='mx-auto max-w-4xl px-5 sm:px-6'>{props.children}</main>
+        <Footer />
       </body>
     </html>
   )
