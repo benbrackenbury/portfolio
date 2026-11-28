@@ -26,7 +26,7 @@ export default function Header() {
           </li>
           <li>
             <Link
-              href='https://apps.apple.com/us/developer/ben-brackenbury/id1518789219'
+              href='https://apps.apple.com/us/developer/ben-brackenbury/id6828978458'
               target='_blank'
               rel='noopener noreferrer'
               className='opacity-60 transition-colors duration-300 hover:text-accent hover:opacity-100'

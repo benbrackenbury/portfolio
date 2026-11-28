@@ -74,7 +74,7 @@ export default function Home() {
             </li>
             <li>
               <a
-                href='https://apps.apple.com/us/developer/ben-brackenbury/id1518789219'
+                href='https://apps.apple.com/us/developer/ben-brackenbury/id6828978458'
                 target='_blank'
                 rel='noopener noreferrer'
                 className='underline decoration-foreground/20 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent'
