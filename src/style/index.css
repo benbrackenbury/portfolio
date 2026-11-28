@@ -56,7 +56,7 @@ body {
   align-items: center;
 }
 
-:where(nav) {
+:where(nav ul) {
   flex-wrap: wrap;
 }
 
