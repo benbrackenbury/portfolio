@@ -1,41 +1,54 @@
 import HeaderTitleLink from '@/components/header-title-link'
-import Link from 'next/link'
+import { BrandMark } from '@/components/icons'
+import { PROFILE } from '@/data/portfolio'
 
 export default function Header() {
   return (
-    <header className='mx-auto flex max-w-6xl items-center justify-between border-b border-foreground/15 px-6 py-5 text-sm tracking-wide'>
+    <header className='site-header border-line sticky top-0 z-10 border-b'>
       <a href='#content' className='skip-link visually-hidden'>
         Skip to main content
       </a>
-      <HeaderTitleLink>
-        <span className='font-medium uppercase'>
-          Ben Brackenbury<span className='text-accent'>.</span>
-        </span>
-      </HeaderTitleLink>
-      <nav aria-label='Primary'>
-        <ul className='flex items-center gap-6 uppercase'>
-          <li>
-            <Link
-              href='https://github.com/benbrackenbury'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='opacity-60 transition-colors duration-300 hover:text-accent hover:opacity-100'
-            >
-              GitHub
-            </Link>
-          </li>
-          <li>
-            <Link
-              href='https://apps.apple.com/us/developer/ben-brackenbury/id6828978458'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='opacity-60 transition-colors duration-300 hover:text-accent hover:opacity-100'
-            >
-              App Store
-            </Link>
-          </li>
-        </ul>
-      </nav>
+      <div className='mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6'>
+        <HeaderTitleLink className='text-ink inline-flex items-center gap-2.5 text-sm font-medium tracking-[-0.015em] transition-opacity hover:opacity-80'>
+          <BrandMark className='size-6 shrink-0' />
+          <span>{PROFILE.name}</span>
+        </HeaderTitleLink>
+
+        <nav aria-label='Primary'>
+          <ul className='flex items-center gap-x-5 gap-y-1 text-sm'>
+            <li>
+              <a href='#work' className='nav-link'>
+                Work
+              </a>
+            </li>
+            <li>
+              <a href='#stack' className='nav-link'>
+                Stack
+              </a>
+            </li>
+            <li>
+              <a
+                href={PROFILE.links.github}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='nav-link'
+              >
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href={PROFILE.links.appStore}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='nav-link'
+              >
+                App Store
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
   )
 }
