@@ -20,15 +20,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: PROFILE.name,
-  description:
-    'Web and iOS developer in the United Kingdom building Next.js applications, developer tools, and native Swift apps.',
+  description: 'Web and iOS developer in the United Kingdom.',
   appleWebApp: {
     title: PROFILE.name,
   },
   openGraph: {
     title: PROFILE.name,
-    description:
-      'Web and iOS developer in the United Kingdom building Next.js applications, developer tools, and native Swift apps.',
+    description: 'Web and iOS developer in the United Kingdom.',
     type: 'website',
   },
 }
@@ -48,6 +46,7 @@ export default function RootLayout(props: PropsWithChildren) {
       <head>
         <link rel='preconnect' href='https://avatars.githubusercontent.com' />
         <link rel='preconnect' href='https://is1-ssl.mzstatic.com' />
+        <link rel='preconnect' href='https://starlinkstats.com' />
       </head>
       <body className='bg-canvas text-ink font-sans antialiased'>
         <Header />

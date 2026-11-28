@@ -96,3 +96,19 @@ export function XIcon({ className = 'size-3.5' }: IconProps) {
     </svg>
   )
 }
+
+export function StarIcon({ className = 'size-3.5' }: IconProps) {
+  return (
+    <svg
+      aria-hidden='true'
+      viewBox='0 0 16 16'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='1.4'
+      strokeLinejoin='round'
+      className={className}
+    >
+      <path d='m8 2 1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.45 4.29 13.4 5 9.27 2 6.35l4.15-.6L8 2Z' />
+    </svg>
+  )
+}
