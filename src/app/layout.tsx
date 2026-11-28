@@ -50,7 +50,7 @@ export default function RootLayout(props: PropsWithChildren) {
       </head>
       <body className='bg-canvas text-ink font-sans antialiased'>
         <Header />
-        <main className='mx-auto max-w-3xl px-5 sm:px-6'>{props.children}</main>
+        <main className='mx-auto max-w-4xl px-5 sm:px-6'>{props.children}</main>
         <Footer />
       </body>
     </html>

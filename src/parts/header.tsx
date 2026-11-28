@@ -8,14 +8,14 @@ export default function Header() {
       <a href='#content' className='skip-link visually-hidden'>
         Skip to main content
       </a>
-      <div className='mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6'>
+      <div className='mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6'>
         <HeaderTitleLink className='text-ink inline-flex items-center gap-2.5 text-sm font-medium tracking-[-0.015em] transition-opacity hover:opacity-80'>
           <BrandMark className='size-6 shrink-0' />
           <span>{PROFILE.name}</span>
         </HeaderTitleLink>
 
         <nav aria-label='Primary'>
-          <ul className='flex items-center gap-x-5 gap-y-1 text-sm'>
+          <ul className='flex items-center gap-x-4 gap-y-1 text-sm sm:gap-x-5'>
             <li>
               <a href='#work' className='nav-link'>
                 Work

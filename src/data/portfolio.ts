@@ -8,6 +8,7 @@ export interface FeaturedProject {
   badge: string
   tags: string[]
   tagsLabel: string
+  glow: string
 }
 
 export interface PinnedRepo {
@@ -54,6 +55,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     badge: 'App Store',
     tags: ['iPhone', 'iPad', 'Mac', 'Apple Watch'],
     tagsLabel: 'Supported Apple platforms',
+    glow: '#c2410c',
   },
   {
     name: 'Starlink Stats',
@@ -66,6 +68,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     badge: 'starlinkstats.com',
     tags: ['Satellites', 'Ground tracks', 'Launch history', 'Direct to cell'],
     tagsLabel: 'Starlink Stats sections',
+    glow: '#0284c7',
   },
 ]
 

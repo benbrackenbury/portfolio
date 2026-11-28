@@ -15,45 +15,52 @@ export default async function Home() {
   const pinnedRepos = await getPinnedRepositories()
 
   return (
-    <div className='divide-line divide-y'>
+    <div className='section-stack'>
       {/* Intro */}
-      <section className='pt-12 pb-12 sm:pt-16 sm:pb-14'>
-        <div className='flex items-center gap-4 sm:gap-5'>
-          <div className='ring-line-strong/60 relative shrink-0 overflow-clip rounded-2xl ring-1'>
-            <Image
-              src={PROFILE.avatarUrl}
-              alt='Ben Brackenbury wearing Apple Vision Pro'
-              width={144}
-              height={144}
-              priority
-              fetchPriority='high'
-              className='block size-16 object-cover sm:size-[72px]'
-            />
-          </div>
-
+      <section className='pt-14 pb-14 sm:pt-20 sm:pb-16'>
+        <div className='enter flex items-start justify-between gap-5 sm:gap-10'>
           <div className='min-w-0'>
             <h1
               id='content'
               tabIndex={-1}
-              className='text-ink text-[clamp(1.75rem,1.35rem+1.6vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]'
+              className='text-ink text-[clamp(2.15rem,1.4rem+3.2vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.045em]'
             >
               {PROFILE.name}
             </h1>
-            <p className='text-ink-muted mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm'>
-              <span>{PROFILE.role}</span>
+            <p className='text-ink-muted mt-3 font-mono text-xs tracking-[0.01em] sm:text-sm'>
+              {PROFILE.role}
               <span aria-hidden='true' className='text-ink-subtle'>
-                ·
+                {' '}
+                /{' '}
               </span>
-              <span>{PROFILE.location}</span>
+              {PROFILE.location}
             </p>
+          </div>
+
+          <div className='avatar-frame relative shrink-0'>
+            <Image
+              src={PROFILE.avatarUrl}
+              alt='Ben Brackenbury wearing Apple Vision Pro'
+              width={224}
+              height={224}
+              priority
+              fetchPriority='high'
+              className='size-20 object-cover sm:size-28'
+            />
           </div>
         </div>
 
-        <p className='text-ink-secondary mt-6 max-w-[58ch] text-[1.0625rem] leading-[1.65]'>
+        <p
+          className='enter text-ink-secondary mt-8 max-w-[40rem] text-[1.125rem] leading-[1.7] sm:text-[1.1875rem]'
+          data-i='1'
+        >
           {PROFILE.bio}
         </p>
 
-        <div className='mt-7 flex flex-wrap items-center gap-2.5'>
+        <div
+          className='enter mt-8 flex flex-wrap items-center gap-x-5 gap-y-3'
+          data-i='2'
+        >
           <a
             href={PROFILE.links.appStore}
             target='_blank'
@@ -69,89 +76,83 @@ export default async function Home() {
             href={PROFILE.links.github}
             target='_blank'
             rel='noopener noreferrer'
-            className='action-pill group'
+            className='group text-ink-muted hover:text-ink inline-flex items-center gap-1.5 text-sm font-medium transition-colors'
           >
-            <GitHubIcon className='text-ink-muted group-hover:text-ink size-4 shrink-0 transition-colors' />
+            <GitHubIcon className='size-4 shrink-0' />
             <span>GitHub</span>
-            <ArrowUpRightIcon className='arrow-shift text-ink-muted group-hover:text-ink size-3.5 transition-colors' />
+            <ArrowUpRightIcon className='arrow-shift size-3.5' />
           </a>
 
           <a
             href={PROFILE.links.x}
             target='_blank'
             rel='noopener noreferrer'
-            className='action-pill group'
+            className='group text-ink-muted hover:text-ink inline-flex items-center gap-1.5 text-sm font-medium transition-colors'
           >
-            <XIcon className='text-ink-muted group-hover:text-ink size-3.5 shrink-0 transition-colors' />
+            <XIcon className='size-3.5 shrink-0' />
             <span>X</span>
-            <ArrowUpRightIcon className='arrow-shift text-ink-muted group-hover:text-ink size-3.5 transition-colors' />
+            <ArrowUpRightIcon className='arrow-shift size-3.5' />
           </a>
         </div>
       </section>
 
       {/* Featured */}
-      <section className='py-12 sm:py-14'>
-        <h2 className='text-ink-muted mb-5 text-sm font-medium tracking-[-0.01em]'>
+      <section id='featured' className='py-12 sm:py-16'>
+        <h2 className='text-ink-muted mb-6 text-sm font-medium tracking-[-0.01em]'>
           Featured
         </h2>
 
-        <div className='space-y-4'>
+        <div className='featured-list'>
           {FEATURED_PROJECTS.map((item) => (
-            <div key={item.name} className='spotlight-wrap'>
+            <div
+              key={item.name}
+              className='spotlight-wrap scroll-reveal'
+              style={{ '--spot-glow': item.glow }}
+            >
               <a
                 href={item.href}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='surface-card group block rounded-2xl p-5 sm:p-6'
+                className='surface-card group flex h-full flex-col rounded-2xl p-5 sm:p-6'
               >
                 <div className='spotlight-inner'>
-                  <div className='shrink-0'>
-                    <div className='ring-line-strong/70 overflow-clip rounded-[18px] shadow-sm ring-1'>
-                      <Image
-                        src={item.iconUrl}
-                        alt={item.iconAlt}
-                        width={144}
-                        height={144}
-                        className='block size-16 object-cover sm:size-[72px]'
-                      />
-                    </div>
+                  <div className='icon-plate shrink-0'>
+                    <Image
+                      src={item.iconUrl}
+                      alt={item.iconAlt}
+                      width={160}
+                      height={160}
+                      className='size-[4.5rem] object-cover sm:size-20'
+                    />
                   </div>
 
-                  <div className='min-w-0 flex-1'>
+                  <div className='flex min-w-0 flex-1 flex-col'>
                     <div className='flex items-start justify-between gap-3'>
-                      <div className='flex flex-wrap items-center gap-2'>
-                        <h3 className='text-ink text-lg font-semibold tracking-[-0.02em]'>
+                      <div>
+                        <p className='text-accent font-mono text-[0.6875rem] tracking-[0.04em]'>
+                          {item.badge}
+                        </p>
+                        <h3 className='text-ink mt-1 text-[1.375rem] leading-tight font-semibold tracking-[-0.03em]'>
                           {item.name}
                         </h3>
-                        <span className='bg-accent-soft text-accent inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium'>
-                          {item.badge}
-                        </span>
                       </div>
                       <ArrowUpRightIcon className='arrow-shift text-ink-muted group-hover:text-ink mt-1 size-4 shrink-0' />
                     </div>
 
-                    <p className='text-ink-secondary mt-1 text-sm font-medium'>
+                    <p className='text-ink mt-3 text-[0.9375rem] leading-snug font-medium tracking-[-0.01em]'>
                       {item.tagline}
                     </p>
 
-                    <p className='text-ink-muted mt-2.5 max-w-[54ch] text-sm leading-relaxed'>
+                    <p className='text-ink-muted mt-2.5 flex-1 text-sm leading-relaxed'>
                       {item.description}
                     </p>
 
-                    <ul
-                      role='list'
-                      className='tag-list mt-4'
+                    <p
+                      className='text-ink-subtle mt-5 font-mono text-[0.6875rem] tracking-[0.01em]'
                       aria-label={item.tagsLabel}
                     >
-                      {item.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          className='border-line bg-surface-subtle text-ink-secondary rounded-md border px-2 py-0.5 font-mono text-xs'
-                        >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
+                      {item.tags.join(' · ')}
+                    </p>
                   </div>
                 </div>
               </a>
@@ -161,8 +162,8 @@ export default async function Home() {
       </section>
 
       {/* Selected work (pinned GitHub repositories) */}
-      <section id='work' className='scroll-reveal py-12 sm:py-14'>
-        <div className='mb-5 flex items-baseline justify-between gap-4'>
+      <section id='work' className='py-12 sm:py-16'>
+        <div className='mb-2 flex items-baseline justify-between gap-4'>
           <h2 className='text-ink-muted text-sm font-medium tracking-[-0.01em]'>
             Selected work
           </h2>
@@ -177,32 +178,23 @@ export default async function Home() {
           </a>
         </div>
 
-        <ul role='list' className='projects-grid'>
+        <ul role='list' className='work-list'>
           {pinnedRepos.map((repo) => (
-            <li key={repo.name} className='project-item'>
+            <li key={repo.name} className='scroll-reveal'>
               <a
                 href={repo.href}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='surface-card project-card group rounded-xl p-5'
+                className='work-row group'
               >
-                <div className='flex items-start justify-between gap-3'>
-                  <h3 className='text-ink text-[0.9375rem] font-semibold tracking-[-0.015em]'>
-                    {repo.name}
-                  </h3>
-                  <ArrowUpRightIcon className='arrow-shift text-ink-muted group-hover:text-ink mt-0.5 size-3.5 shrink-0' />
-                </div>
-
-                <p className='text-ink-secondary text-sm leading-relaxed'>
-                  {repo.description ?? ''}
-                </p>
-
-                <div className='text-ink-muted flex items-center justify-between gap-3 pt-2 font-mono text-xs'>
+                <h3 className='work-name'>{repo.name}</h3>
+                <p className='work-desc'>{repo.description ?? ''}</p>
+                <div className='work-meta'>
                   {repo.language ? (
                     <span className='inline-flex items-center gap-1.5'>
                       <span
                         aria-hidden='true'
-                        className='size-2 rounded-full'
+                        className='size-1.5 rounded-full'
                         style={{
                           backgroundColor:
                             repo.languageColor ?? 'var(--ink-muted)',
@@ -210,10 +202,7 @@ export default async function Home() {
                       />
                       <span>{repo.language}</span>
                     </span>
-                  ) : (
-                    <span />
-                  )}
-
+                  ) : null}
                   {repo.stars > 0 && (
                     <span className='inline-flex items-center gap-1 tabular-nums'>
                       <StarIcon className='size-3.5' />
@@ -221,6 +210,7 @@ export default async function Home() {
                       <span className='visually-hidden'>stars</span>
                     </span>
                   )}
+                  <ArrowUpRightIcon className='arrow-shift text-ink-subtle group-hover:text-ink size-3.5' />
                 </div>
               </a>
             </li>
@@ -229,30 +219,16 @@ export default async function Home() {
       </section>
 
       {/* Stack */}
-      <section id='stack' className='scroll-reveal py-12 sm:py-14'>
-        <h2 className='text-ink-muted mb-5 text-sm font-medium tracking-[-0.01em]'>
+      <section id='stack' className='py-12 sm:py-16'>
+        <h2 className='text-ink-muted mb-6 text-sm font-medium tracking-[-0.01em]'>
           Stack
         </h2>
 
-        <dl className='stack-panel divide-line border-line bg-surface divide-y overflow-clip rounded-2xl border'>
+        <dl className='stack-panel scroll-reveal'>
           {STACK_GROUPS.map((group) => (
-            <div
-              key={group.label}
-              className='grid gap-3 px-5 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-6 sm:px-6'
-            >
-              <dt className='text-ink text-sm font-medium'>{group.label}</dt>
-              <dd>
-                <ul role='list' className='tag-list'>
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className='border-line bg-surface-subtle text-ink-secondary rounded-md border px-2.5 py-0.5 font-mono text-xs'
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
+            <div key={group.label} className='stack-row'>
+              <dt>{group.label}</dt>
+              <dd>{group.items.join(' · ')}</dd>
             </div>
           ))}
         </dl>

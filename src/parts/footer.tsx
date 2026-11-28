@@ -2,7 +2,7 @@ import { PROFILE } from '@/data/portfolio'
 
 export default function Footer() {
   return (
-    <footer className='mx-auto mt-20 max-w-3xl px-5 pb-14 sm:px-6'>
+    <footer className='mx-auto mt-20 max-w-4xl px-5 pb-14 sm:px-6'>
       <div className='border-line text-ink-muted flex flex-wrap items-center justify-between gap-4 border-t pt-7 text-sm'>
         <p className='tabular-nums'>
           © {new Date().getFullYear()} {PROFILE.name}
