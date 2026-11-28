@@ -1,7 +1,7 @@
 import GitHubBanner from '@/components/github-banner'
 import Header from '@/parts/header'
 import '@/style/index.css'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Geist, JetBrains_Mono } from 'next/font/google'
 import { PropsWithChildren } from 'react'
 
@@ -20,20 +20,32 @@ export const metadata: Metadata = {
   description: 'Web and iOS Developer in the United Kingdom',
   appleWebApp: {
     title: 'Ben Brackenbury',
-  }
+  },
+}
+
+export const viewport: Viewport = {
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f1ea' },
+    { media: '(prefers-color-scheme: dark)', color: '#111110' },
+  ],
+  viewportFit: 'cover',
 }
 
 export default function RootLayout(props: PropsWithChildren) {
   return (
     <html lang='en' className='bg-background text-foreground'>
+      <head>
+        <link rel='preconnect' href='https://avatars.githubusercontent.com' />
+      </head>
       <body
         className={`${geistSans.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
         <Header />
-        <main className='mx-auto max-w-6xl px-6 pb-12 opacity-100 transition-opacity duration-1000 starting:opacity-0'>
+        <main id='content' tabIndex={-1} className='mx-auto max-w-6xl px-6 pb-12'>
           {props.children}
-          <GitHubBanner />
         </main>
+        <GitHubBanner />
       </body>
     </html>
   )
