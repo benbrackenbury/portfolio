@@ -1,16 +1,131 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: #f4f1ea;
-  --color-foreground: #141414;
+  --color-background: light-dark(#f4f1ea, #111110);
+  --color-foreground: light-dark(#141414, #ece8df);
+  --color-muted: light-dark(#5c5b57, #b5b2ab);
   --color-accent: #ff4f1f;
+  --color-accent-text: light-dark(#b8330d, #ff8a66);
   --ease-in-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 :root {
-  @media (prefers-color-scheme: dark) {
-    --color-background: #111110;
-    --color-foreground: #ece8df;
+  color-scheme: light dark;
+  accent-color: var(--color-accent);
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+html {
+  touch-action: manipulation;
+}
+
+body {
+  overflow-wrap: break-word;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+:where(p, li) {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+:where(nav a) {
+  display: inline-flex;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  align-items: center;
+}
+
+:where(nav) {
+  flex-wrap: wrap;
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid CanvasText;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  inset-block-start: 0;
+  inset-inline: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  padding: 0.75rem 1rem;
+  text-align: center;
+  border-block-end: 1px solid color-mix(in srgb, var(--color-foreground) 15%, transparent);
+}
+
+.page-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 1s,
+      translate 1s;
+    @starting-style {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
+  }
+}
+
+.hero-photo {
+  filter: grayscale(1);
+  transition: filter 1s ease-out;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      filter 1s ease-out,
+      opacity 1s ease-out,
+      rotate 1s ease-out;
+
+    @starting-style {
+      opacity: 0;
+      rotate: 6deg;
+    }
+  }
+
+  &:hover {
+    filter: grayscale(0);
+    transition-duration: 0.5s;
   }
 }
 
